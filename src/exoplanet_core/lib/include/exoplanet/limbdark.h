@@ -214,7 +214,7 @@ EXOPLANET_INLINE_OR_DEVICE void quad_solution_vector(const Scalar eps, const Sca
     s[2] = -(1 - r2) * r2 * twopi;
     if_constexpr(ComputeGradient) {
       // dsdb[2] = 0;
-      dsdr[2] = -fourpi * r;
+      dsdr[2] = -fourpi * r * (1 - 2 * r2);
     }
     return;
   }
